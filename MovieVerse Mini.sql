@@ -196,7 +196,7 @@ GROUP BY g.genre_name;
 -- WHICH ACTOR HAS ACTED IN THE HIGHEST NO.OF MOVIES
 SELECT a.name , COUNT(m.movie_id) AS TOtalMoives
 FROM actors AS a
-JOIN movie_actors ma ON g.genid = ma.genre_id
+JOIN movie_actors ma ON a.actor_id= ma.actor_id
 JOIN movies m ON ma.movie_id = m.movie_id
 GROUP BY a.name
 ORDER BY COUNT(m.movie_id) DESC 
@@ -233,6 +233,7 @@ JOIN ratings r ON m.movie_id = r.movie_id
 WHERE rating >9
 ORDER BY RANDOM()
 LIMIT 1;
+
 
 
 
